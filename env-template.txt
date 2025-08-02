@@ -1,0 +1,130 @@
+# Bedz&Buttonz E-commerce Environment Configuration Template
+# 
+# INSTRUCTIONS: 
+# 1. Copy this file to .env.local in the root directory
+# 2. Replace all placeholder values with your actual credentials
+# 3. Do NOT commit .env.local to version control
+
+# ===============================================
+# SUPABASE CONFIGURATION (REQUIRED)
+# ===============================================
+# Get these from your Supabase project dashboard at https://supabase.com
+# Project Settings > API > Project URL
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url_here
+
+# Project Settings > API > Project API keys > anon public
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+
+# Project Settings > API > Project API keys > service_role (keep secret!)
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
+
+# ===============================================
+# OPENAI CONFIGURATION (REQUIRED FOR AI FEATURES)
+# ===============================================
+# Get your API key from https://platform.openai.com/api-keys
+# Used for AI product description generation and image processing
+OPENAI_API_KEY=your_openai_api_key_here
+
+# ===============================================
+# PAYSTACK CONFIGURATION (REQUIRED FOR PAYMENTS)
+# ===============================================
+# Get these from your Paystack dashboard at https://paystack.com
+# Settings > API Keys & Webhooks
+PAYSTACK_SECRET_KEY=your_paystack_secret_key_here
+NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=your_paystack_public_key_here
+
+# ===============================================
+# NEXTAUTH CONFIGURATION (REQUIRED)
+# ===============================================
+# Generate a random secret: `openssl rand -base64 32`
+NEXTAUTH_SECRET=your_nextauth_secret_here
+
+# Your application URL (use localhost:3000 for development)
+NEXTAUTH_URL=http://localhost:3000
+
+# ===============================================
+# AI IMAGE PROCESSING (OPTIONAL)
+# ===============================================
+# N8N webhook URL for advanced AI image processing pipeline
+# Set this if you're using the AI image generation features
+NEXT_PUBLIC_N8N_WEBHOOK_URL=YOUR_WEBHOOK_URL_HERE
+
+# ===============================================
+# SETUP INSTRUCTIONS
+# ===============================================
+#
+# 1. SUPABASE SETUP:
+#    - Create account at https://supabase.com
+#    - Create new project
+#    - Copy Project URL and API keys from Settings > API
+#    - Run the database schema from supabase-schema.sql
+#    - Create admin user: UPDATE profiles SET role = 'admin' WHERE email = 'your-email@example.com';
+#
+# 2. OPENAI SETUP:
+#    - Create account at https://platform.openai.com
+#    - Generate API key from API Keys section
+#    - Note: This is used for AI product descriptions and image processing
+#
+# 3. PAYSTACK SETUP:
+#    - Create account at https://paystack.com
+#    - Get API keys from Settings > API Keys & Webhooks
+#    - Use test keys for development, live keys for production
+#
+# 4. NEXTAUTH SECRET:
+#    - Generate random string: `openssl rand -base64 32`
+#    - Or use any random 32+ character string
+#
+# 5. N8N WEBHOOK (Optional):
+#    - Only needed if using advanced AI image processing
+#    - Set up N8N workflow and get webhook URL
+#
+# ===============================================
+# QUICK SETUP COMMANDS
+# ===============================================
+#
+# Copy this template to .env.local:
+# cp env-template.txt .env.local
+#
+# Generate NEXTAUTH_SECRET:
+# openssl rand -base64 32
+#
+# Check environment variables are loaded:
+# npm run dev
+# Visit: http://localhost:3000/test-supabase
+#
+# ===============================================
+# DEVELOPMENT vs PRODUCTION
+# ===============================================
+#
+# For Development:
+# - Use localhost:3000 for NEXTAUTH_URL
+# - Use Paystack test keys
+# - Use Supabase project URL (same for dev/prod)
+#
+# For Production:
+# - Update NEXTAUTH_URL to your domain
+# - Use Paystack live keys
+# - Ensure all secrets are properly secured
+#
+# ===============================================
+# ENVIRONMENT VARIABLES VALIDATION
+# ===============================================
+# 
+# The app includes built-in testing at:
+# - /test-supabase - Tests Supabase connection
+# - /admin (requires admin login) - Has BasicSupabaseTest component
+#
+# Required for core functionality:
+# ✅ NEXT_PUBLIC_SUPABASE_URL
+# ✅ NEXT_PUBLIC_SUPABASE_ANON_KEY  
+# ✅ OPENAI_API_KEY
+# ✅ PAYSTACK_SECRET_KEY
+# ✅ NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY
+# ✅ NEXTAUTH_SECRET
+# ✅ NEXTAUTH_URL
+#
+# Optional for extended features:
+# 🔧 SUPABASE_SERVICE_ROLE_KEY
+# 🔧 NEXT_PUBLIC_N8N_WEBHOOK_URL
+#
+# =============================================== 
